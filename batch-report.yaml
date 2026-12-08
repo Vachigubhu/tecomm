@@ -1,0 +1,24 @@
+project: TEComm Architects corporate website
+status: complete
+stack:
+  - React
+  - TypeScript
+  - Vite
+  - Tailwind CSS
+  - React Router
+  - Lucide React
+implementation:
+  - Responsive dark navy and electric-blue visual system with sticky navigation and keyboard-accessible mobile menu.
+  - Home, about, services, service detail, products, projects, and contact routes.
+  - Honest empty product and project collections; no invented customer or case-study claims.
+  - Contact validation with a mailto draft; the site does not claim to transmit or store messages.
+  - Central site configuration, route-aware SEO metadata, JSON-LD, robots.txt, sitemap.xml, and image fallbacks.
+verification:
+  dependencies: installed
+  tests: "npm test — passed, 6 tests"
+  production_build: "npm run build — passed"
+  curl_routes: "Vite server returned HTTP 200 for /, /about, /services, /services/cloud-platforms, /products, /projects, /contact, /robots.txt, and /sitemap.xml"
+  contact_data: "No unconfirmed personal or business contact details were added."
+notes:
+  - "The contact email and canonical domain are separate launch settings; no additional contact details were invented."
+  - "The contact form requires an email client; configure a backend or email provider for direct submission."

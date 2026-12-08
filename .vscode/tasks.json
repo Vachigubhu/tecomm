@@ -1,0 +1,210 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install website dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run site tests and production build",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"test",
+				"--",
+				"&&",
+				"npm",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run website tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build production website",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start Vite route verification server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"4173"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Probe website pages with curl",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} /\\n",
+				"http://localhost:4173/",
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} /about\\n",
+				"http://localhost:4173/about",
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} /services\\n",
+				"http://localhost:4173/services",
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} /services/cloud-platforms\\n",
+				"http://localhost:4173/services/cloud-platforms",
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} /products\\n",
+				"http://localhost:4173/products",
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} /projects\\n",
+				"http://localhost:4173/projects",
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} /contact\\n",
+				"http://localhost:4173/contact",
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} /robots.txt\\n",
+				"http://localhost:4173/robots.txt",
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} /sitemap.xml\\n",
+				"http://localhost:4173/sitemap.xml"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Vite route responses",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const {execFileSync}=require('node:child_process'); ['/','/about','/services','/services/cloud-platforms','/products','/projects','/contact','/robots.txt','/sitemap.xml'].forEach(p=>console.log(execFileSync('curl.exe',['-sS','-o','NUL','-w','%{http_code}','http://localhost:4173'+p],{encoding:'utf8'}),p))"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Probe Vite pages using curl",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"%{http_code} %{url_effective}\\n",
+				"http://localhost:4173/",
+				"-o",
+				"NUL",
+				"http://localhost:4173/about",
+				"-o",
+				"NUL",
+				"http://localhost:4173/services",
+				"-o",
+				"NUL",
+				"http://localhost:4173/services/cloud-platforms",
+				"-o",
+				"NUL",
+				"http://localhost:4173/products",
+				"-o",
+				"NUL",
+				"http://localhost:4173/projects",
+				"-o",
+				"NUL",
+				"http://localhost:4173/contact",
+				"-o",
+				"NUL",
+				"http://localhost:4173/robots.txt",
+				"-o",
+				"NUL",
+				"http://localhost:4173/sitemap.xml"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Identify Vite server process",
+			"type": "shell",
+			"command": "Get-NetTCPConnection",
+			"args": [
+				"-LocalPort",
+				"4173",
+				"-State",
+				"Listen"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Read Vite process ID",
+			"type": "shell",
+			"command": "Get-NetTCPConnection",
+			"args": [
+				"-LocalPort",
+				"4173",
+				"-State",
+				"Listen",
+				"|",
+				"Select-Object",
+				"-ExpandProperty",
+				"OwningProcess"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
