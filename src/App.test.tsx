@@ -1,12 +1,16 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
 function renderAt(path: string) {
   return render(<MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></MemoryRouter>);
 }
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("TEComm site routes", () => {
   it("renders the home page and navigation", () => {
@@ -19,6 +23,12 @@ describe("TEComm site routes", () => {
     renderAt("/services/cloud-platforms");
     expect(screen.getByRole("heading", { name: /cloud platforms/i, level: 1 })).toBeInTheDocument();
     expect(screen.getByText(/cloud architecture and migration/i)).toBeInTheDocument();
+  });
+
+  it("renders the microservices architecture service", () => {
+    renderAt("/services/microservices-architecture");
+    expect(screen.getByRole("heading", { name: /microservices architecture/i, level: 1 })).toBeInTheDocument();
+    expect(screen.getByText(/service decomposition and domain boundaries/i)).toBeInTheDocument();
   });
 
   it("shows the founder profile and professional links on the about page", () => {
@@ -45,10 +55,33 @@ describe("TEComm site routes", () => {
     expect(emailLinks).toHaveLength(2);
     expect(emailLinks[0]).toHaveAttribute("href", "mailto:tecommarchitects@gmail.com");
     expect(screen.getByRole("link", { name: /\+91 9133515619/i })).toHaveAttribute("href", "tel:+919133515619");
-    await user.click(screen.getByRole("button", { name: /continue to your email app/i }));
+    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
     expect(screen.getByRole("alert")).toHaveTextContent(/review the highlighted fields/i);
     expect(screen.getByLabelText(/your name/i)).toHaveAttribute("aria-invalid", "true");
     expect(screen.queryByText(/message sent/i)).not.toBeInTheDocument();
+  });
+
+  it("sends a valid contact enquiry to the Netlify function", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ message: "Your enquiry has been sent." }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    renderAt("/contact");
+
+    await user.type(screen.getByLabelText(/your name/i), "Taylor");
+    await user.type(screen.getByLabelText(/work email/i), "taylor@example.com");
+    await user.type(screen.getByLabelText(/what's on your mind/i), "I would like to discuss a software project.");
+    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+
+    expect(await screen.findByRole("status")).toHaveTextContent(/enquiry has been sent/i);
+    expect(fetchMock).toHaveBeenCalledWith("/.netlify/functions/contact", expect.objectContaining({ method: "POST" }));
+  });
+
+  it("provides a WhatsApp contact link", () => {
+    renderAt("/contact");
+    expect(screen.getByRole("link", { name: /message me on whatsapp/i }).getAttribute("href")).toContain("https://wa.me/919133515619");
   });
 
   it("supports keyboard dismissal of the mobile navigation", async () => {

@@ -260,3 +260,8 @@ body{background:#fff;color:#172033}
 .process-grid{border-color:#e1e7ef}
 .process-grid li{border-color:#e1e7ef}
 @media(max-width:680px){.primary-nav{background:#fff;border-color:#e1e7ef}.primary-nav>a:not(.nav-cta){border-color:#e1e7ef}}
+.honeypot{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.whatsapp-link{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:11px 14px;border:1px solid #b7e5cd;border-radius:4px;background:#effaf4;color:#137143;font-size:12px;font-weight:600;transition:background .2s,border-color .2s}
+.whatsapp-link:hover{background:#e2f6eb;border-color:#8bd1aa}
+.form-submit:disabled{opacity:.68;cursor:wait;transform:none}
+.form-success{color:#137143;font-size:12px;line-height:1.6;margin:14px 0 0}

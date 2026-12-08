@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, MessageCircle, MoveUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { services } from "../data/services";
 import ImageWithFallback from "./ImageWithFallback";
@@ -56,7 +56,7 @@ export function HomePage() {
           <div className="division-grid">
             <article className="division-card">
               <ImageWithFallback src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=82" alt="Software engineers collaborating in a modern development environment" className="division-image" />
-              <div className="division-copy"><span className="service-number">01 / SERVICES</span><h3>Technology Services</h3><p>We help organisations design, develop and implement reliable digital solutions through modern software engineering, technology consulting and systems integration.</p><ul><li>Custom Software Development</li><li>Web Applications</li><li>API Engineering</li><li>Cybersecurity</li><li>Systems Integration</li></ul><Link className="text-link" to="/services">Explore Technology Services <ArrowUpRight size={16} /></Link></div>
+              <div className="division-copy"><span className="service-number">01 / SERVICES</span><h3>Technology Services</h3><p>We help organisations design, develop and implement reliable digital solutions through modern software engineering, technology consulting and systems integration.</p><ul><li>Custom Software Development</li><li>Web Applications</li><li>API Engineering</li><li>Microservices Architecture</li><li>Cybersecurity</li><li>Systems Integration</li></ul><Link className="text-link" to="/services">Explore Technology Services <ArrowUpRight size={16} /></Link></div>
             </article>
             <article className="division-card">
               <ImageWithFallback src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=82" alt="Modern software dashboard on a digital platform" className="division-image" />
@@ -239,6 +239,9 @@ export function ContactPage() {
 function ContactForm() {
   const [values, setValues] = React.useState({ name: "", email: "", company: "", service: "", budget: "", message: "" });
   const [attempted, setAttempted] = React.useState(false);
+  const [website, setWebsite] = React.useState("");
+  const [submissionStatus, setSubmissionStatus] = React.useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [submissionMessage, setSubmissionMessage] = React.useState("");
   const errors = {
     name: values.name.trim() ? "" : "Please enter your name.",
     email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()) ? "" : "Enter a valid email address.",
@@ -250,21 +253,43 @@ function ContactForm() {
     setValues((current) => ({ ...current, [field]: value }));
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAttempted(true);
     if (!valid) return;
-    const subject = encodeURIComponent(`A note from ${values.name.trim()}`);
-    const body = encodeURIComponent(`Name: ${values.name.trim()}\nEmail: ${values.email.trim()}${values.company.trim() ? `\nCompany: ${values.company.trim()}` : ""}\n\n${values.message.trim()}`);
-    if (!siteConfig.email) return;
-    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+    setSubmissionStatus("submitting");
+    setSubmissionMessage("");
+    try {
+      const response = await fetch("/.netlify/functions/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website }),
+      });
+      const result = await response.json() as { message?: string };
+      if (!response.ok) {
+        setSubmissionStatus("error");
+        setSubmissionMessage(result.message ?? "We couldn't send your enquiry. Please email or WhatsApp us instead.");
+        return;
+      }
+      setSubmissionStatus("success");
+      setSubmissionMessage("Thanks — your enquiry has been sent. We'll be in touch soon.");
+      setValues({ name: "", email: "", company: "", service: "", budget: "", message: "" });
+      setWebsite("");
+    } catch {
+      setSubmissionStatus("error");
+      setSubmissionMessage("We couldn't connect to send your enquiry. Please email or WhatsApp us instead.");
+    }
   }
 
   return (
     <div className="container contact-grid">
-      <div className="contact-aside"><div className="section-kicker"><span className="kicker-line" /> Your next step</div><h2>We&apos;re here<br />for the <span>big picture.</span></h2><p>Share a challenge, an idea, or just a question. There&apos;s no pitch deck required.</p><div className="contact-email"><span>Email</span><a href={`mailto:${siteConfig.email}`}>{siteConfig.email} <ArrowUpRight size={15} /></a></div><div className="contact-email"><span>Phone</span><a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>{siteConfig.phone} <ArrowUpRight size={15} /></a></div><div className="contact-location"><span>Where we work</span><p>Remote opportunities across India and internationally.</p></div><div className="contact-socials"><a href={siteConfig.founder.linkedIn} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a><a href={siteConfig.founder.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a></div></div>
+      <div className="contact-aside"><div className="section-kicker"><span className="kicker-line" /> Your next step</div><h2>We&apos;re here<br />for the <span>big picture.</span></h2><p>Share a challenge, an idea, or just a question. There&apos;s no pitch deck required.</p><div className="contact-email"><span>Email</span><a href={`mailto:${siteConfig.email}`}>{siteConfig.email} <ArrowUpRight size={15} /></a></div><div className="contact-email"><span>Phone</span><a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>{siteConfig.phone} <ArrowUpRight size={15} /></a></div><a className="whatsapp-link" href={`https://wa.me/${siteConfig.phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hi Trinity, I'd like to discuss a project with TEComm.")}`} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Message me on WhatsApp <ArrowUpRight size={15} /></a><div className="contact-location"><span>Where we work</span><p>Remote opportunities across India and internationally.</p></div><div className="contact-socials"><a href={siteConfig.founder.linkedIn} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a><a href={siteConfig.founder.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a></div></div>
       <form className="contact-form" onSubmit={handleSubmit} noValidate>
         <p className="form-note">A few details to get the conversation started.</p>
+        <div className="honeypot" aria-hidden="true">
+          <label htmlFor="contact-website">Leave this field empty</label>
+          <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
+        </div>
         <label htmlFor="contact-name">Your name <span aria-hidden="true">*</span></label>
         <input id="contact-name" autoComplete="name" value={values.name} onChange={(event) => update("name", event.target.value)} aria-invalid={attempted && Boolean(errors.name)} aria-describedby={attempted && errors.name ? "name-error" : undefined} />
         {attempted && errors.name && <span className="field-error" id="name-error">{errors.name}</span>}
@@ -280,9 +305,10 @@ function ContactForm() {
         <label htmlFor="contact-message">What&apos;s on your mind? <span aria-hidden="true">*</span></label>
         <textarea id="contact-message" rows={4} value={values.message} onChange={(event) => update("message", event.target.value)} aria-invalid={attempted && Boolean(errors.message)} aria-describedby={attempted && errors.message ? "message-error" : undefined} />
         {attempted && errors.message && <span className="field-error" id="message-error">{errors.message}</span>}
-        <p className="form-disclaimer">This form does not send or store your information. A configured receiving email address is required to open an email draft; no message is sent automatically.</p>
-        <button className="button button-primary form-submit" type="submit">{siteConfig.email ? "Continue to your email app" : "Prepare enquiry"} <ArrowUpRight size={17} /></button>
+        <p className="form-disclaimer">Your enquiry will be sent securely by email and used to respond to your message.</p>
+        <button className="button button-primary form-submit" type="submit" disabled={submissionStatus === "submitting"}>{submissionStatus === "submitting" ? "Sending..." : "Send enquiry"} <ArrowUpRight size={17} /></button>
         {attempted && !valid && <p className="form-error-summary" role="alert">Please review the highlighted fields before continuing.</p>}
+        {submissionMessage && <p className={submissionStatus === "success" ? "form-success" : "form-error-summary"} role={submissionStatus === "success" ? "status" : "alert"}>{submissionMessage}</p>}
       </form>
     </div>
   );

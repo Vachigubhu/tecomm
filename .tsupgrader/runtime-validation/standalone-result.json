@@ -1,21 +1,67 @@
 {
-  "planHash": "55016162c81ef2136589ea5c6caa513d9f67973dc9f5fea5bd7ea2de599b09ac",
+  "planHash": "6e62adddcb754b863507ab075139d5aff61c90b0263d9535fe0a9f8b8805403b",
   "phase": "standalone",
-  "recordedAtUtc": "2026-12-08T15:29:52.5796546Z",
-  "retryCount": 0,
+  "recordedAtUtc": "2026-12-08T20:16:39.2882420Z",
+  "retryCount": 2,
   "resetBaseline": false,
   "complete": true,
   "result": {
-    "setupSucceeded": false,
-    "setupDurationMs": 19653,
-    "setupFailureOutput": "setup step 0 \u0027npm\u0027 failed (exit=-4048, timedOut=False)\r\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\nnpm error code EPERM\r\nnpm error syscall unlink\r\nnpm error path C:\\Users\\trini\\Desktop\\tecomm\\node_modules\\@esbuild\\win32-x64\\esbuild.exe\r\nnpm error errno -4048\r\nnpm error [Error: EPERM: operation not permitted, unlink \u0027C:\\Users\\trini\\Desktop\\tecomm\\node_modules\\@esbuild\\win32-x64\\esbuild.exe\u0027] {\r\nnpm error   errno: -4048,\r\nnpm error   code: \u0027EPERM\u0027,\r\nnpm error   syscall: \u0027unlink\u0027,\r\nnpm error   path: \u0027C:\\\\Users\\\\trini\\\\Desktop\\\\tecomm\\\\node_modules\\\\@esbuild\\\\win32-x64\\\\esbuild.exe\u0027\r\nnpm error }\r\nnpm error\r\nnpm error The operation was rejected by your operating system.\r\nnpm error It\u0027s possible that the file was already in use (by a text editor or antivirus), or that you lack permissions to access it.\r\nnpm error\r\nnpm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator.\r\nnpm error A complete log of this run can be found in: C:\\Users\\trini\\AppData\\Local\\npm-cache\\_logs\\2026-12-08T15_29_34_611Z-debug-0.log\r\n",
-    "assertions": [],
+    "setupSucceeded": true,
+    "setupDurationMs": 4972,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E tecomm-architects@1.0.0 build\r\n\u003E tsc -b \u0026\u0026 vite build\r\n\r\n\u001B[36mvite v6.4.6 \u001B[32mbuilding for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u001B[32m\u2713\u001B[39m 1589 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\n\u001B[2mdist/\u001B[22m\u001B[32mindex.html                 \u001B[39m\u001B[1m\u001B[2m  0.80 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:  0.46 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[35massets/index-CWn6sdbO.css  \u001B[39m\u001B[1m\u001B[2m 33.13 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:  8.03 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/index-CLzBFVDj.js   \u001B[39m\u001B[1m\u001B[2m211.31 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip: 65.81 kB\u001B[22m\r\n\u001B[32m\u2713 built in 5.66s\u001B[39m\r\n",
+        "durationMs": 13613
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E tecomm-architects@1.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n\u001B[1m\u001B[7m\u001B[36m RUN \u001B[39m\u001B[27m\u001B[22m \u001B[36mv2.1.9 \u001B[39m\u001B[90mC:/Users/trini/Desktop/tecomm\u001B[39m\r\n\r\n \u001B[32m\u2713\u001B[39m tests/contact-function.test.mjs \u001B[2m(\u001B[22m\u001B[2m2 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[90m 33\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/App.test.tsx \u001B[2m(\u001B[22m\u001B[2m10 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[33m 3656\u001B[2mms\u001B[22m\u001B[39m\r\n   \u001B[33m\u001B[2m\u2713\u001B[22m\u001B[39m TEComm site routes\u001B[2m \u003E \u001B[22mrenders the home page and navigation \u001B[33m856\u001B[2mms\u001B[22m\u001B[39m\r\n   \u001B[33m\u001B[2m\u2713\u001B[22m\u001B[39m TEComm site routes\u001B[2m \u003E \u001B[22mvalidates contact details without claiming a message was sent \u001B[33m395\u001B[2mms\u001B[22m\u001B[39m\r\n   \u001B[33m\u001B[2m\u2713\u001B[22m\u001B[39m TEComm site routes\u001B[2m \u003E \u001B[22msends a valid contact enquiry to the Netlify function \u001B[33m1549\u001B[2mms\u001B[22m\u001B[39m\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m2 passed\u001B[39m\u001B[22m\u001B[90m (2)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m12 passed\u001B[39m\u001B[22m\u001B[90m (12)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 01:46:09\r\n\u001B[2m   Duration \u001B[22m 22.46s\u001B[2m (transform 772ms, setup 5.86s, collect 1.71s, tests 3.69s, environment 18.58s, prepare 1.94s)\u001B[22m\r\n\r\n",
+        "durationMs": 27118,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 12,
+          "testsPassed": 12,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "home-route-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\r\n\u003Chtml lang=\u0022en\u0022\u003E\r\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\r\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\r\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\r\n    \u003Cmeta name=\u0022theme-color\u0022 content=\u0022#ffffff\u0022 /\u003E\r\n    \u003Cmeta name=\u0022description\u0022 content=\u0022TEComm Architects designs resilient digital foundations, cloud platforms, and software systems for what comes next.\u0022 /\u003E\r\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/favicon.svg\u0022 /\u003E\r\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://images.unsplash.com\u0022 /\u003E\r\n    \u003Ctitle\u003ETEComm Architects \u2014 Technology, thoughtfully engineered\u003C/title\u003E\r\n  \u003C/head\u003E\r\n  \u003Cbody\u003E\r\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\r\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.tsx\u0022\u003E\u003C/script\u003E\r\n  \u003C/body\u003E\r\n\u003C/html\u003E\r\n\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E tecomm-architects@1.0.0 dev\r\n\u003E vite --host 0.0.0.0 --host 127.0.0.1\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v6.4.6\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m1993\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5173\u001B[22m/\u001B[39m\r\n",
+        "durationMs": 6040
+      }
+    ],
     "executions": [
       {
         "source": "setup[0]",
         "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "args": [
-          "ci"
+          "install"
         ],
         "cwd": "C:\\Users\\trini\\Desktop\\tecomm",
         "env": {},
@@ -27,10 +73,84 @@
         "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "packageManagerVersion": "11.21.2",
         "cleanup": {
-          "RootProcessId": 35112,
+          "RootProcessId": 35004,
           "Completed": true,
           "ProcessesObserved": 5,
           "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\trini\\Desktop\\tecomm",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.2",
+        "cleanup": {
+          "RootProcessId": 33604,
+          "Completed": true,
+          "ProcessesObserved": 13,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\trini\\Desktop\\tecomm",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.2",
+        "cleanup": {
+          "RootProcessId": 35028,
+          "Completed": true,
+          "ProcessesObserved": 25,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-route-200",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1"
+        ],
+        "cwd": "C:\\Users\\trini\\Desktop\\tecomm",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.2",
+        "cleanup": {
+          "RootProcessId": 36184,
+          "Completed": true,
+          "ProcessesObserved": 12,
+          "ProcessesTerminated": 6,
           "Failure": null
         }
       }

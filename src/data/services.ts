@@ -60,6 +60,16 @@ export const services: Service[] = [
     icon: "code",
   },
   {
+    slug: "microservices-architecture",
+    number: "09",
+    title: "Microservices architecture",
+    summary: "Design independently deployable services that scale with your product and teams.",
+    description:
+      "We help teams decompose complex applications into well-bounded services, define resilient communication patterns, and build a practical path to operating distributed systems.",
+    outcomes: ["Service decomposition and domain boundaries", "API and event-driven communication", "Resilience, observability, and deployment strategy"],
+    icon: "layers",
+  },
+  {
     slug: "security-resilience",
     number: "04",
     title: "Security & resilience",
