@@ -205,6 +205,13 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "install flagship motion libraries",
+			"type": "shell",
+			"command": "npm install gsap lenis @tsparticles/react @tsparticles/slim",
+			"isBackground": false,
+			"group": "build"
 		}
 	]
 }

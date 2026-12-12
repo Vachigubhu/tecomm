@@ -19,6 +19,15 @@ describe("TEComm site routes", () => {
     expect(screen.getByRole("navigation", { name: /main navigation/i })).toBeInTheDocument();
   });
 
+  it("opens the Kubatana Primary School project from the homepage", async () => {
+    const user = userEvent.setup();
+    renderAt("/");
+    await user.click(screen.getByRole("link", { name: /kubatana primary school/i }));
+    expect(await screen.findByRole("heading", { name: /kubatana primary school/i, level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /admissions and enrolment/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /visit school website/i })).toHaveAttribute("href", "https://kubatana.netlify.app/");
+  });
+
   it("renders service detail pages from reusable route data", () => {
     renderAt("/services/cloud-platforms");
     expect(screen.getByRole("heading", { name: /cloud platforms/i, level: 1 })).toBeInTheDocument();

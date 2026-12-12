@@ -5,9 +5,9 @@ export const siteConfig = {
   email: "tecommarchitects@gmail.com",
   phone: "+91 9133515619",
   location: "Working with teams across the globe",
-  tagline: "Technology, thoughtfully engineered.",
+  tagline: "We architect software that moves businesses forward.",
   description:
-    "We help ambitious teams design, build, and evolve the digital systems their next chapter depends on.",
+    "TEComm Architects designs and builds scalable web platforms, mobile applications, cloud systems, APIs, and intelligent digital products engineered for real-world growth.",
   founder: {
     name: "Trinity Chigubhu",
     title: "Founder & Full-Stack Developer",

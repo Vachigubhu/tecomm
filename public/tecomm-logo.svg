@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 190" role="img" aria-labelledby="title description">
-  <title id="title">TEComm Architects</title>
-  <desc id="description">TEComm Software Solutions</desc>
+  <title id="title">TEComm Software Solutions</title>
+  <desc id="description">TEComm's blue and cyan monogram with a gold center, paired with the Software Solutions wordmark.</desc>
   <defs>
     <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#329cff"/>
@@ -11,6 +11,11 @@
       <stop offset="0" stop-color="#1d75ed"/>
       <stop offset="1" stop-color="#21d2ed"/>
     </linearGradient>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#08d1dc"/>
+      <stop offset="0.42" stop-color="#1689ed"/>
+      <stop offset="1" stop-color="#123fd2"/>
+    </linearGradient>
   </defs>
 
   <path d="M36 42h111c23 0 42 16 42 38 0 23-18 39-42 39H119l-19-22h45c9 0 15-5 15-13 0-9-6-14-15-14H74v73H36z" fill="url(#cyan)"/>
@@ -18,9 +23,9 @@
   <path d="M74 176V75h38v101z" fill="#176bd8"/>
   <path d="M74 119h112v34H74z" fill="#1470e5"/>
   <path d="M112 148h74v28h-74z" fill="#0d57bc"/>
-  <circle cx="112" cy="119" r="31" fill="#ffffff"/>
+  <circle cx="112" cy="119" r="31" fill="#050505"/>
   <circle cx="112" cy="119" r="27" fill="#ffc21a"/>
 
-  <text x="220" y="121" fill="#172033" font-family="Arial,Helvetica,sans-serif" font-size="96" font-weight="800" letter-spacing="-5">TEComm</text>
-  <text x="224" y="161" fill="#536174" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" letter-spacing="14">SOFTWARE SOLUTIONS</text>
+  <text x="220" y="121" fill="url(#wordmark)" font-family="Arial,Helvetica,sans-serif" font-size="96" font-weight="800" letter-spacing="-5">TEComm</text>
+  <text x="224" y="161" fill="url(#wordmark)" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" letter-spacing="14">SOFTWARE SOLUTIONS</text>
 </svg>

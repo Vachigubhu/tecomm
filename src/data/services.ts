@@ -5,98 +5,71 @@ export interface Service {
   summary: string;
   description: string;
   outcomes: string[];
-  icon: "compass" | "cloud" | "code" | "shield" | "layers" | "activity";
+  idealFor: string;
+  expanding?: boolean;
+  icon: "palette" | "code" | "cloud" | "shield" | "sparkles" | "layers";
 }
 
 export const services: Service[] = [
   {
-    slug: "technology-strategy",
+    slug: "web-design-uiux",
     number: "01",
-    title: "Technology strategy",
-    summary: "Make the complex feel clear. Turn business priorities into a focused, achievable technology roadmap.",
-    description:
-      "Good architecture starts with understanding where you want to go. We work alongside your team to assess the current landscape, clarify trade-offs, and shape a practical path forward.",
-    outcomes: ["Architecture assessment and discovery", "Modernization roadmaps", "Technical due diligence and advisory"],
-    icon: "compass",
+    title: "Web Design & UI/UX Engineering",
+    summary: "Turn complex journeys into clear, accessible interfaces that help users decide and act.",
+    description: "We shape conversion-focused user experiences, practical design systems, and tested prototypes that give engineering teams a clear implementation target.",
+    outcomes: ["Responsive interface and design system", "Interactive product prototype", "Accessibility and usability review"],
+    idealFor: "Teams launching a product or improving the experience of an existing platform.",
+    icon: "palette",
   },
   {
-    slug: "web-applications",
-    number: "07",
-    title: "Web & application development",
-    summary: "Create accessible, responsive and maintainable applications for customers and internal teams.",
-    description:
-      "We design and implement web and application experiences with attention to usability, maintainability and the systems that support them.",
-    outcomes: ["Responsive web applications", "Progressive and modern interfaces", "Application integration and maintenance"],
+    slug: "web-development",
+    number: "02",
+    title: "Web Development",
+    summary: "Build fast, maintainable full-stack applications around your real operational needs.",
+    description: "We create React and TypeScript products with robust APIs, clear domain boundaries, and Core Web Vitals performance from architecture through delivery.",
+    outcomes: ["Production web application", "API and system integration", "Testing, performance, and maintainability"],
+    idealFor: "Businesses that need a dependable digital product or a modern replacement for legacy software.",
     icon: "code",
   },
   {
-    slug: "digital-transformation",
-    number: "08",
-    title: "Digital transformation",
-    summary: "Turn strategic priorities into practical, measurable technology programmes.",
-    description:
-      "We help organisations identify useful opportunities for technology change and turn them into sequenced, deliverable modernisation initiatives.",
-    outcomes: ["Digital opportunity assessment", "Modernisation planning", "Delivery support and capability enablement"],
-    icon: "compass",
-  },
-  {
-    slug: "cloud-platforms",
-    number: "02",
-    title: "Cloud platforms",
-    summary: "Build a secure, reliable foundation in the cloud—designed around how your teams actually work.",
-    description:
-      "From landing zones to platform engineering, we design and implement cloud environments that balance resilience, security, and delivery speed.",
-    outcomes: ["Cloud architecture and migration", "Platform engineering and automation", "Reliability, cost, and operational readiness"],
+    slug: "cloud-services",
+    number: "03",
+    title: "Cloud Platforms & Services",
+    summary: "Create secure, observable cloud foundations that scale without unnecessary cost.",
+    description: "We plan migrations and platform improvements around reliability, automation, clear ownership, and cost-efficient operations.",
+    outcomes: ["Cloud architecture and migration plan", "CI/CD and infrastructure automation", "Observability and cost controls"],
+    idealFor: "Teams modernizing infrastructure or preparing an application for reliable growth.",
     icon: "cloud",
   },
   {
-    slug: "software-engineering",
-    number: "03",
-    title: "Software engineering",
-    summary: "Ship thoughtfully designed software that stays understandable, adaptable, and ready to grow.",
-    description:
-      "We partner with product and engineering teams to shape and build applications, services, and integrations around the needs of the people using them.",
-    outcomes: ["Application and API development", "System integration and modernization", "Developer experience and delivery practices"],
-    icon: "code",
-  },
-  {
-    slug: "microservices-architecture",
-    number: "09",
-    title: "Microservices architecture",
-    summary: "Design independently deployable services that scale with your product and teams.",
-    description:
-      "We help teams decompose complex applications into well-bounded services, define resilient communication patterns, and build a practical path to operating distributed systems.",
-    outcomes: ["Service decomposition and domain boundaries", "API and event-driven communication", "Resilience, observability, and deployment strategy"],
-    icon: "layers",
-  },
-  {
-    slug: "security-resilience",
+    slug: "cybersecurity-services",
     number: "04",
-    title: "Security & resilience",
-    summary: "Make security and reliability part of the design—not a last-minute layer on top.",
-    description:
-      "We help teams understand risk and build safer, more dependable systems with security, observability, and recovery in mind from the start.",
-    outcomes: ["Security architecture and threat modeling", "Identity, access, and secure delivery", "Observability and resilience planning"],
+    title: "Cybersecurity Services",
+    summary: "Reduce risk with secure-by-design reviews, focused remediation, and stronger access controls.",
+    description: "We assess applications and infrastructure, identify practical risks, and improve authentication, authorization, threat modeling, and readiness.",
+    outcomes: ["Application and infrastructure review", "Prioritized vulnerability remediation", "Security architecture and readiness plan"],
+    idealFor: "Organizations that need clearer risk decisions or stronger assurance before scale.",
     icon: "shield",
   },
   {
-    slug: "data-architecture",
+    slug: "ai-consultancy",
     number: "05",
-    title: "Data architecture",
-    summary: "Create trusted, well-governed data foundations that make better decisions possible.",
-    description:
-      "We bring structure to data platforms, integration patterns, and governance so that teams can make more useful data available responsibly.",
-    outcomes: ["Data platform strategy", "Integration and information architecture", "Governance, quality, and responsible access"],
-    icon: "layers",
+    title: "AI Consultancy",
+    summary: "Move from AI experimentation to practical workflows, integrations, and measurable outcomes.",
+    description: "We identify useful AI opportunities, design LLM and agent workflows, and build secure product features with appropriate human oversight.",
+    outcomes: ["AI opportunity and risk assessment", "LLM or agent workflow prototype", "Production integration and evaluation"],
+    idealFor: "Teams that want an evidence-led route into useful, governed AI capabilities.",
+    icon: "sparkles",
   },
   {
-    slug: "operations-enablement",
+    slug: "microservices-architecture",
     number: "06",
-    title: "Operations enablement",
-    summary: "Help teams operate with confidence through useful signals, clear ownership, and repeatable practices.",
-    description:
-      "We improve the systems and habits behind reliable delivery, helping teams learn from production and continuously improve how they work.",
-    outcomes: ["SRE and operational readiness", "CI/CD and infrastructure automation", "Team enablement and knowledge transfer"],
-    icon: "activity",
+    title: "Microservices Architecture",
+    summary: "Define an incremental path from focused modules to resilient distributed services.",
+    description: "We help teams assess where decomposition creates real value and design API, event, gateway, deployment, and observability patterns that remain operable.",
+    outcomes: ["Service decomposition and domain boundaries", "API and event-driven architecture", "Resilience and deployment strategy"],
+    idealFor: "Growing systems and teams with a clear need for independent delivery or scale.",
+    expanding: true,
+    icon: "layers",
   },
 ];

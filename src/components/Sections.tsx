@@ -1,152 +1,12 @@
 import React from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, MessageCircle, MoveUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { services } from "../data/services";
-import ImageWithFallback from "./ImageWithFallback";
 import ServiceCard from "./ServiceCard";
 import { siteConfig } from "../siteConfig";
-
-export function HomePage() {
-  return (
-    <>
-      <section className="hero">
-        <div className="hero-grid container">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-dot" /> Technology company · Zimbabwe &amp; beyond</div>
-            <h1>Engineering Technology.<br /><span>Building Possibilities.</span></h1>
-            <p>We engineer intelligent digital solutions, develop scalable software platforms and help organisations transform their ideas into impactful technology.</p>
-            <div className="hero-actions">
-              <Link className="button button-primary" to="/services">Explore Our Services <ArrowUpRight size={17} /></Link>
-              <Link className="button button-quiet" to="/products">Discover Our Products <ArrowRight size={16} /></Link>
-            </div>
-            <a className="scroll-cue" href="#approach"><span>Explore TEComm</span><ArrowDown size={14} /></a>
-          </div>
-          <div className="hero-art" aria-label="Abstract architectural forms in an illuminated blue space" role="img">
-            <div className="hero-art-glow" />
-            <div className="hero-art-grid" />
-            <div className="hero-structure structure-back" />
-            <div className="hero-structure structure-mid" />
-            <div className="hero-structure structure-front" />
-            <span className="art-label art-label-top">FIG 01 / SYSTEMS IN MOTION</span>
-            <span className="art-label art-label-bottom">DESIGNED FOR WHAT&apos;S NEXT</span>
-            <span className="art-crosshair">+</span>
-          </div>
-          <div className="hero-index"><span>01</span> — 04</div>
-        </div>
-      </section>
-
-      <section className="intro-section section-pad" id="approach">
-        <div className="container intro-grid">
-          <div className="section-kicker"><span className="kicker-line" /> Company introduction</div>
-          <div className="intro-content">
-            <h2>Technology Built Around <span>Possibility.</span></h2>
-            <div className="intro-bottom">
-              <p>TEComm Architects combines engineering expertise, strategic thinking and innovation to solve real-world problems across technology services and proprietary product development.</p>
-              <Link className="text-link" to="/about">About TEComm <ArrowUpRight size={16} /></Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="divisions-section section-pad">
-        <div className="container">
-          <div className="section-heading">
-            <div><div className="section-kicker"><span className="kicker-line" /> Two business divisions</div><h2>One engineering mindset.<br /><span>Two ways to build.</span></h2></div>
-          </div>
-          <div className="division-grid">
-            <article className="division-card">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=82" alt="Software engineers collaborating in a modern development environment" className="division-image" />
-              <div className="division-copy"><span className="service-number">01 / SERVICES</span><h3>Technology Services</h3><p>We help organisations design, develop and implement reliable digital solutions through modern software engineering, technology consulting and systems integration.</p><ul><li>Custom Software Development</li><li>Web Applications</li><li>API Engineering</li><li>Microservices Architecture</li><li>Cybersecurity</li><li>Systems Integration</li></ul><Link className="text-link" to="/services">Explore Technology Services <ArrowUpRight size={16} /></Link></div>
-            </article>
-            <article className="division-card">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=82" alt="Modern software dashboard on a digital platform" className="division-image" />
-              <div className="division-copy"><span className="service-number">02 / PRODUCTS</span><h3>Technology Products</h3><p>We design, build and maintain proprietary technology products that solve practical problems and create scalable digital opportunities.</p><ul><li>SaaS Platforms</li><li>Intelligent Applications</li><li>Business Automation</li><li>AI-Powered Solutions</li><li>Digital Platforms</li></ul><Link className="text-link" to="/products">Explore Our Products <ArrowUpRight size={16} /></Link></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="services-section section-pad">
-        <div className="container">
-          <div className="section-heading">
-            <div><div className="section-kicker"><span className="kicker-line" /> How we help</div><h2>Architecture for<br /><span>real-world change.</span></h2></div>
-            <p>From the first big question to the last mile of delivery, we help you find the right shape for what&apos;s next.</p>
-          </div>
-          <div className="service-grid">{services.slice(0, 3).map((service) => <ServiceCard key={service.slug} service={service} />)}</div>
-          <div className="section-end-link"><Link className="text-link" to="/services">All services <ArrowRight size={16} /></Link></div>
-        </div>
-      </section>
-
-      <section className="manifesto-section">
-        <div className="container manifesto-grid">
-          <div className="manifesto-art">
-            <ImageWithFallback
-              src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1100&q=80"
-              alt="Sculptural modern architecture framed against the sky"
-              className="manifesto-image"
-            />
-            <span className="image-caption">A considered view of the bigger picture.</span>
-          </div>
-          <div className="manifesto-copy">
-            <div className="section-kicker"><span className="kicker-line" /> Our point of view</div>
-            <h2>Good architecture<br />makes room for<br /><span>ambition.</span></h2>
-            <p>We believe the best technology is purposeful, resilient, and built with the people who depend on it. It makes the hard things simpler—and gives good ideas the space to grow.</p>
-            <Link className="text-link" to="/about">How we think <ArrowUpRight size={16} /></Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="focus-section section-pad">
-        <div className="container focus-grid">
-          <div><div className="section-kicker"><span className="kicker-line" /> Areas of focus</div><h2>Built around<br /><span>your next move.</span></h2><p className="focus-intro">No off-the-shelf answers. Just the right expertise for the challenge in front of you.</p></div>
-          <div className="focus-list">
-            {[
-              ["01", "Modernize with purpose", "Evolve legacy systems without losing sight of what already works."],
-              ["02", "Build for the cloud", "Design secure, adaptable cloud platforms that make delivery easier."],
-              ["03", "Make data useful", "Bring your information together with clarity, context, and care."],
-              ["04", "Deliver with confidence", "Create the technical foundations and practices that support change."],
-            ].map(([n, title, description]) => <div className="focus-row" key={n}><span className="focus-number">{n}</span><div><h3>{title}</h3><p>{description}</p></div><MoveUpRight size={17} /></div>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="principles-section section-pad">
-        <div className="container">
-          <div className="section-heading"><div><div className="section-kicker"><span className="kicker-line" /> Why TEComm Architects</div><h2>Engineering principles,<br /><span>not slogans.</span></h2></div></div>
-          <div className="principles-grid">
-            {[["01","Engineering Excellence","Sound decisions, maintainable code and disciplined delivery."],["02","Innovation-Driven","Explore better approaches without compromising reliability."],["03","Scalable Architecture","Design for growth, change and long-term operation."],["04","Security-Conscious","Consider risk and resilience throughout the engineering lifecycle."],["05","Long-Term Partnership","Build lasting understanding and shared ownership."]].map(([n,title,body]) => <article className="principle-card" key={n}><span>{n}</span><h3>{title}</h3><p>{body}</p></article>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="process-section section-pad">
-        <div className="container">
-          <div className="section-heading"><div><div className="section-kicker"><span className="kicker-line" /> Development approach</div><h2>From question to <span>evolution.</span></h2></div></div>
-          <ol className="process-grid">
-            {[["01","Discovery","Understand the problem and requirements."],["02","Architecture","Design the technical solution."],["03","Engineering","Build and integrate the system."],["04","Validation","Test quality, security and reliability."],["05","Deployment","Deliver production-ready solutions."],["06","Evolution","Maintain, improve and scale."]].map(([n,title,body]) => <li key={n}><span>{n}</span><h3>{title}</h3><p>{body}</p></li>)}
-          </ol>
-        </div>
-      </section>
-
-      <section className="projects-preview section-pad">
-        <div className="container projects-preview-grid">
-          <div><div className="section-kicker"><span className="kicker-line" /> Projects and case studies</div><h2>Verified work,<br /><span>shared responsibly.</span></h2></div>
-          <div className="projects-empty"><span>PROJECT STORIES / 00</span><p>Portfolio stories will be published as verified projects become available and permissions are confirmed.</p><Link className="text-link" to="/projects">View Projects <ArrowRight size={16} /></Link></div>
-        </div>
-      </section>
-
-      <section className="closing-cta">
-        <div className="cta-glow" />
-        <div className="container cta-inner">
-          <div className="section-kicker"><span className="kicker-line" /> Start a conversation</div>
-          <h2>Let&apos;s Build Something <span>That Matters.</span></h2>
-          <p>Have an idea, a business challenge or a technology project? Let&apos;s discuss how we can engineer a solution.</p>
-          <Link className="button button-primary" to="/contact">Start a Conversation <ArrowUpRight size={17} /></Link>
-        </div>
-      </section>
-    </>
-  );
-}
+import { kubatanaProject } from "../data/projects";
+import { KubatanaArtwork, KubatanaCard } from "./KubatanaProject";
+import { catalog, pillars } from "./studio/catalog";
 
 export function AboutPage() {
   return (
@@ -188,23 +48,26 @@ export function AboutPage() {
 }
 
 export function ServicesPage() {
-  return (
-    <>
-      <PageIntro eyebrow="From first thought to full delivery" title={<>The right work.<br /><span>Done thoughtfully.</span></>} description="Flexible expertise for the systems, teams, and decisions that shape your next chapter." />
-      <section className="services-section section-pad"><div className="container"><div className="service-grid service-grid-full">{services.map((service) => <ServiceCard key={service.slug} service={service} />)}</div></div></section>
-      <section className="closing-cta"><div className="container cta-inner"><div className="section-kicker"><span className="kicker-line" /> Not sure where to start?</div><h2>Let&apos;s find the<br /><span>right first step.</span></h2><Link className="button button-primary" to="/contact">Talk through a challenge <ArrowUpRight size={17} /></Link></div></section>
-    </>
-  );
+  return <>
+    <PageIntro eyebrow="Software engineering" title={<>Engineering <span>capabilities.</span></>} description="From product planning to production systems, we build practical software around your business." />
+    <section className="services-section section-pad"><div className="container">
+      {pillars.map((pillar, index) => <section className="service-directory-group" key={pillar.name}><h2>{pillar.name}</h2>
+        <div className="service-grid">{catalog.filter((item) => item.pillar === index).map((item) => <article className="value-card" key={item.name}><h3>{item.name}</h3><p>{item.description}</p></article>)}</div>
+      </section>)}
+      <section className="service-directory-group"><h2>Service guides</h2><div className="service-grid">{services.map((service) => <ServiceCard key={service.slug} service={service} />)}</div></section>
+    </div></section>
+  </>;
 }
-
 export function ServiceDetailPage({ slug }: { slug: string }) {
-  const service = services.find((item) => item.slug === slug);
+  const legacyAliases: Record<string, string> = { "cloud-platforms": "cloud-services", "technology-strategy": "web-development" };
+  const service = services.find((item) => item.slug === (legacyAliases[slug] ?? slug));
   if (!service) return <NotFoundPage />;
   return (
     <>
       <PageIntro eyebrow={`Service ${service.number} / TEComm Architects`} title={<>{service.title.split(" ")[0]}<br /><span>{service.title.split(" ").slice(1).join(" ") || "by design."}</span></>} description={service.summary} />
       <section className="section-pad"><div className="container detail-grid"><div className="section-kicker"><span className="kicker-line" /> A considered approach</div><div><h2 className="editorial-heading">{service.title},<br /><span>with the bigger picture in mind.</span></h2><p className="body-copy">{service.description}</p><h3 className="detail-subhead">How we can help</h3><ul className="outcome-list">{service.outcomes.map((item) => <li key={item}><span />{item}</li>)}</ul></div></div></section>
-      <section className="closing-cta"><div className="container cta-inner"><div className="section-kicker"><span className="kicker-line" /> Let&apos;s make a start</div><h2>Let&apos;s talk about<br /><span>what you need.</span></h2><Link className="button button-primary" to="/contact">Start a conversation <ArrowUpRight size={17} /></Link></div></section>
+      {service.expanding && <section className="roadmap-callout section-pad"><div className="container"><span className="service-status">Architecture roadmap</span><h2>Expanding capability, designed carefully.</h2><p>Microservices can add real value—but not before the business need and operating model justify the added complexity.</p></div></section>}
+      <section className="closing-cta"><div className="container cta-inner"><div className="section-kicker"><span className="kicker-line" /> Let&apos;s make a start</div><h2>Let&apos;s talk about<br /><span>what you need.</span></h2><Link className="button button-primary" to={`/contact?service=${encodeURIComponent(service.slug)}`}>Start a scoped conversation <ArrowUpRight size={17} /></Link></div></section>
     </>
   );
 }
@@ -219,12 +82,27 @@ export function ProductsPage() {
 }
 
 export function ProjectsPage() {
-  return (
-    <>
-      <PageIntro eyebrow="Work, with intention" title={<>Better systems.<br /><span>Real progress.</span></>} description="We believe in sharing work that can be shared. Our project stories are being prepared with care and with permission." />
-      <section className="empty-collection section-pad"><div className="container empty-collection-inner project-empty"><span className="empty-index">FIELD NOTES / 00</span><div className="empty-orbit"><span /><span /><span /></div><h2>Good work.<br /><span>Right context.</span></h2><p>There are no public project stories here yet. We won&apos;t invent case studies or share work without our partners&apos; permission.</p><Link className="text-link" to="/contact">Ask us about our approach <ArrowUpRight size={16} /></Link></div></section>
-    </>
-  );
+  return <>
+    <PageIntro eyebrow="Portfolio" title={<>Selected <span>work.</span></>} description="Explore TEComm Architects projects." />
+    <section className="section-pad"><div className="container"><KubatanaCard /></div></section>
+  </>;
+}
+
+export function KubatanaProjectPage() {
+  return <>
+    <PageIntro eyebrow={kubatanaProject.category} title={<>Kubatana <span>Primary School</span></>} description={kubatanaProject.summary} />
+    <section className="section-pad"><div className="container">
+      <KubatanaArtwork />
+      <div className="kubatana-detail">
+        <div><div className="section-kicker"><span className="kicker-line" /> {kubatanaProject.location}</div><h2 className="editorial-heading">A website for <span>school families.</span></h2></div>
+        <div>{kubatanaProject.features.map(([title, description]) => <section key={title}><h3>{title}</h3><p className="body-copy">{description}</p></section>)}</div>
+      </div>
+      <div className="studio-actions">
+        <a className="studio-button studio-primary" href={kubatanaProject.website} target="_blank" rel="noopener noreferrer">Visit school website <ArrowUpRight size={16} /></a>
+        <Link className="text-link" to="/projects">All projects <ArrowRight size={16} /></Link>
+      </div>
+    </div></section>
+  </>;
 }
 
 export function ContactPage() {
@@ -237,11 +115,20 @@ export function ContactPage() {
 }
 
 function ContactForm() {
-  const [values, setValues] = React.useState({ name: "", email: "", company: "", service: "", budget: "", message: "" });
+  const location = useLocation();
+  const queryService = new URLSearchParams(location.search).get("service") ?? "";
+  const initialService = services.find((service) => service.slug === queryService)?.title ?? "";
+  const [values, setValues] = React.useState({ name: "", email: "", company: "", service: initialService, budget: "", message: "" });
   const [attempted, setAttempted] = React.useState(false);
   const [website, setWebsite] = React.useState("");
   const [submissionStatus, setSubmissionStatus] = React.useState<"idle" | "submitting" | "success" | "error">("idle");
   const [submissionMessage, setSubmissionMessage] = React.useState("");
+  React.useEffect(() => {
+    if (queryService) {
+      const selected = services.find((service) => service.slug === queryService)?.title;
+      if (selected) setValues((current) => ({ ...current, service: selected }));
+    }
+  }, [queryService]);
   const errors = {
     name: values.name.trim() ? "" : "Please enter your name.",
     email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()) ? "" : "Enter a valid email address.",
