@@ -8,6 +8,18 @@
 [build.environment]
   NODE_VERSION = "20"
 
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/.well-known/ard.json"
+  [headers.values]
+    Content-Type = "application/ard+json; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

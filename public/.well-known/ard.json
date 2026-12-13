@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:tecommarchitects.co.zw:site-guide",
+      "displayName": "TEComm Architects Website Guide",
+      "description": "A public Markdown guide to TEComm Architects, its software engineering services, projects and contact information.",
+      "type": "text/markdown",
+      "url": "https://tecommarchitects.co.zw/llms.txt",
+      "representativeQueries": [
+        "What software development services does TEComm Architects offer?",
+        "Where can I find TEComm Architects projects and contact information?"
+      ]
+    }
+  ]
+}

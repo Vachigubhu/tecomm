@@ -1,0 +1,19 @@
+# TEComm Architects
+
+> Software development and technology consulting for businesses, schools and organizations.
+
+TEComm Architects builds websites, online stores, mobile applications, cloud systems, APIs and business software. Services include AI consultancy and automation, cybersecurity, microservices and IoT integration. Founder: Trinity Chigubhu. Contact: tecommarchitects@gmail.com.
+
+## Company and services
+
+- [About TEComm Architects](https://tecommarchitects.co.zw/about): Company background, founder and engineering approach.
+- [Services](https://tecommarchitects.co.zw/services): Web development, mobile applications, cloud, security and AI consulting.
+- [Products](https://tecommarchitects.co.zw/products): Digital products and technology platforms.
+- [Contact](https://tecommarchitects.co.zw/contact): Discuss a project or contact the team.
+
+## Work
+
+- [Projects](https://tecommarchitects.co.zw/projects): Published project portfolio.
+- [Kubatana Primary School](https://tecommarchitects.co.zw/projects/kubatana-primary-school): Education website with admissions, school information and community updates.
+
+Portfolio items labelled Concept are illustrative examples, not completed client engagements. Contact the team to confirm availability, project scope and pricing.

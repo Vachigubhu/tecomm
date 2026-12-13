@@ -9,12 +9,14 @@ interface SEOProps {
 
 export default function SEO({ title, description = siteConfig.description, path = "" }: SEOProps) {
   useEffect(() => {
-    document.title = `${title} | ${siteConfig.shortName}`;
+    document.title = `${title} | ${siteConfig.name}`;
     setMeta("description", description);
-    setMeta("og:title", `${title} | ${siteConfig.shortName}`, true);
+    setMeta("og:title", `${title} | ${siteConfig.name}`, true);
     setMeta("og:description", description, true);
     setMeta("og:url", `${siteConfig.domain}${path}`, true);
     setMeta("og:type", "website", true);
+    setMeta("twitter:title", `${title} | ${siteConfig.name}`);
+    setMeta("twitter:description", description);
     setCanonical(`${siteConfig.domain}${path}`);
   }, [title, description, path]);
 
@@ -42,3 +44,4 @@ function setCanonical(href: string) {
   }
   element.href = href;
 }
+
