@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Asterisk, Boxes, Code2, Database, Layers3, ShieldCheck, Smartphone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Boxes, Code2, Database, Layers3, ShieldCheck, Smartphone, X } from "lucide-react";
 import { LayoutGroup, motion, type MotionStyle } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,9 +10,10 @@ import Marquee from "react-fast-marquee";
 import Tilt from "react-parallax-tilt";
 import { catalog, pillars } from "./catalog";
 import { Brief } from "./StudioControls";
+import DevOrbit from "./DevOrbit";
 
 
-const PrismCanvas = lazy(() => import("./PrismCanvas"));
+
 const steps = [
   ["Discover", "We learn about your goals, customers and day-to-day needs."],
   ["Architect", "We plan a dependable system and agree on a clear way forward."],
@@ -76,9 +77,7 @@ export default function StudioHome() {
           </div>
         </div>
         <div className="hero-visual">
-          <div className="architecture-label">A considered system, built to grow</div>
-          <Suspense fallback={<div className="prism-canvas"><span className="prism-fallback" /></div>}><PrismCanvas tint="#7263ec" speed={.48} /></Suspense>
-          <div className="architecture-caption"><span>Products</span><i /><span>Services</span><i /><span>Data</span></div>
+          <DevOrbit />
         </div>
         <a className="hero-down" href="#capabilities">Explore engineering capabilities <ArrowRight size={15} /></a>
       </div>
@@ -112,11 +111,11 @@ export default function StudioHome() {
         const item = catalog[concept.service];
         return <motion.article layout={!reduced} key={concept.name} style={{ "--card-tint": pillars[item.pillar].color } as MotionStyle}>
           <Dialog.Root><Tilt className="work-tilt" tiltEnable={!touch && !reduced} glareEnable={!touch && !reduced} glareMaxOpacity={.22} glareColor={pillars[item.pillar].color} tiltMaxAngleX={5} tiltMaxAngleY={5}>
-            <Dialog.Trigger asChild><button className="work-card prism-border" type="button"><div className="work-art"><Specimen type={item.demo} /></div><span className="work-title"><span><small>{concept.type}</small><strong>{concept.name}</strong></span><ArrowUpRight size={22} /></span></button></Dialog.Trigger>
+            <Dialog.Trigger asChild><button className="work-card prism-border" type="button"><div className="work-art"><WorkImage service={concept.service} /></div><span className="work-title"><span><small>{concept.type}</small><strong>{concept.name}</strong></span><ArrowUpRight size={22} /></span></button></Dialog.Trigger>
           </Tilt><Dialog.Portal><Dialog.Overlay className="studio-dialog-overlay" /><Dialog.Content className="studio-dialog" style={{ "--card-tint": pillars[item.pillar].color } as CSSProperties}>
             <Dialog.Close className="dialog-close" aria-label="Close preview"><X size={21} /></Dialog.Close>
             <div className="studio-kicker"><span /> {concept.type} / STUDIO CONCEPT</div><Dialog.Title>{concept.name}</Dialog.Title>
-            <Dialog.Description>{concept.story}</Dialog.Description>
+            <div className="work-preview"><WorkImage service={concept.service === 11 ? 12 : concept.service} /></div><Dialog.Description>{concept.story}</Dialog.Description>
           </Dialog.Content></Dialog.Portal></Dialog.Root>
         </motion.article>;
       })}</motion.div>
@@ -160,12 +159,21 @@ function PrinciplesSection() {
   </div></section>;
 }
 
-function Specimen({ type }: { type: string }) {
-  if (type === "poster") return <div className="specimen specimen-poster" aria-hidden="true"><Asterisk /><b>FORM<br />IN FLUX.</b></div>;
-  return <div className={`specimen specimen-${type}`} aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>;
+function WorkImage({ service }: { service: number }) {
+  const scenes: Record<number, [number, number, string]> = {
+    3: [0, 0, "Online grocery shopping and order management"],
+    5: [50, 0, "Connected campus and organization services"],
+    6: [100, 0, "A team connecting business tools and workflows"],
+    7: [0, 100, "Cloud infrastructure and network operations"],
+    11: [100, 100, "AI agents connected through an intelligent orchestrator"],
+    12: [50, 100, "AI operations and monitoring dashboards"],
+  };
+  const [x, y, label] = scenes[service] ?? scenes[11];
+  return <div className="work-scene" role="img" aria-label={label} style={{ backgroundPosition: `${x}% ${y}%` }} />;
 }
-
 function Ribbon({ children, reduced }: { children: ReactNode; reduced: boolean }) {
   if (reduced || typeof ResizeObserver === "undefined") return <div className="static-ribbon">{children}</div>;
   return <Marquee direction="left" speed={22} autoFill>{children}</Marquee>;
 }
+
+
